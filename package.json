@@ -1,0 +1,137 @@
+{
+  "name": "mur-patterns",
+  "displayName": "MUR Patterns",
+  "description": "AI-powered pattern learning and injection for your codebase",
+  "version": "0.1.0",
+  "publisher": "mur-run",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mur-run/mur-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "patterns",
+    "learning",
+    "productivity",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mur.injectPatterns",
+        "title": "MUR: Inject Patterns",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "mur.searchPatterns",
+        "title": "MUR: Search Patterns",
+        "icon": "$(search)"
+      },
+      {
+        "command": "mur.showStats",
+        "title": "MUR: Show Pattern Stats",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "mur.learnFromFile",
+        "title": "MUR: Learn from Current File",
+        "icon": "$(mortar-board)"
+      },
+      {
+        "command": "mur.feedback",
+        "title": "MUR: Rate Pattern",
+        "icon": "$(thumbsup)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mur.injectPatterns",
+          "group": "mur@1"
+        },
+        {
+          "command": "mur.learnFromFile",
+          "group": "mur@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mur.injectPatterns"
+        },
+        {
+          "command": "mur.searchPatterns"
+        },
+        {
+          "command": "mur.showStats"
+        },
+        {
+          "command": "mur.learnFromFile"
+        },
+        {
+          "command": "mur.feedback"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MUR Patterns",
+      "properties": {
+        "mur.autoInject": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically inject patterns when opening files"
+        },
+        "mur.murPath": {
+          "type": "string",
+          "default": "mur",
+          "description": "Path to mur CLI binary"
+        },
+        "mur.maxPatterns": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum patterns to inject"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "mur.injectPatterns",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m"
+      },
+      {
+        "command": "mur.searchPatterns",
+        "key": "ctrl+shift+f m",
+        "mac": "cmd+shift+f m"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
