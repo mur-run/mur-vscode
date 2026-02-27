@@ -1,11 +1,13 @@
 import * as vscode from 'vscode';
 import { exec } from 'child_process';
 import { promisify } from 'util';
+import { CommanderTreeProvider, WorkflowStatusBar, runWorkflow, runWorkflowShadow } from './commander';
 
 const execAsync = promisify(exec);
 
 let outputChannel: vscode.OutputChannel;
 let statusBarItem: vscode.StatusBarItem;
+let workflowStatusBar: WorkflowStatusBar;
 
 export function activate(context: vscode.ExtensionContext) {
     outputChannel = vscode.window.createOutputChannel('MUR Patterns');
@@ -18,13 +20,26 @@ export function activate(context: vscode.ExtensionContext) {
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
 
+    // Commander tree view
+    const commanderProvider = new CommanderTreeProvider();
+    context.subscriptions.push(
+        vscode.window.registerTreeDataProvider('murCommander', commanderProvider)
+    );
+
+    // Commander status bar
+    workflowStatusBar = new WorkflowStatusBar();
+    context.subscriptions.push(workflowStatusBar);
+
     // Register commands
     context.subscriptions.push(
         vscode.commands.registerCommand('mur.injectPatterns', injectPatterns),
         vscode.commands.registerCommand('mur.searchPatterns', searchPatterns),
         vscode.commands.registerCommand('mur.showStats', showStats),
         vscode.commands.registerCommand('mur.learnFromFile', learnFromFile),
-        vscode.commands.registerCommand('mur.feedback', giveFeedback)
+        vscode.commands.registerCommand('mur.feedback', giveFeedback),
+        vscode.commands.registerCommand('mur.runWorkflow', (item) => runWorkflow(outputChannel, workflowStatusBar, item)),
+        vscode.commands.registerCommand('mur.runWorkflowShadow', (item) => runWorkflowShadow(outputChannel, workflowStatusBar, item)),
+        vscode.commands.registerCommand('mur.listWorkflows', () => commanderProvider.refresh())
     );
 
     // Auto-inject on file open (if enabled)
@@ -230,5 +245,8 @@ export function deactivate() {
     }
     if (statusBarItem) {
         statusBarItem.dispose();
+    }
+    if (workflowStatusBar) {
+        workflowStatusBar.dispose();
     }
 }

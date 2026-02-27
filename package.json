@@ -28,6 +28,23 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "murCommander",
+          "title": "MUR Commander",
+          "icon": "$(terminal)"
+        }
+      ]
+    },
+    "views": {
+      "murCommander": [
+        {
+          "id": "murCommander",
+          "name": "Workflows"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "mur.injectPatterns",
@@ -53,6 +70,21 @@
         "command": "mur.feedback",
         "title": "MUR: Rate Pattern",
         "icon": "$(thumbsup)"
+      },
+      {
+        "command": "mur.runWorkflow",
+        "title": "MUR: Run Workflow",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mur.runWorkflowShadow",
+        "title": "MUR: Run Workflow (Shadow)",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "mur.listWorkflows",
+        "title": "MUR: List Workflows",
+        "icon": "$(list-tree)"
       }
     ],
     "menus": {
@@ -64,6 +96,18 @@
         {
           "command": "mur.learnFromFile",
           "group": "mur@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mur.runWorkflow",
+          "when": "view == murCommander && viewItem == workflow",
+          "group": "inline@1"
+        },
+        {
+          "command": "mur.runWorkflowShadow",
+          "when": "view == murCommander && viewItem == workflow",
+          "group": "inline@2"
         }
       ],
       "commandPalette": [
@@ -81,6 +125,15 @@
         },
         {
           "command": "mur.feedback"
+        },
+        {
+          "command": "mur.runWorkflow"
+        },
+        {
+          "command": "mur.runWorkflowShadow"
+        },
+        {
+          "command": "mur.listWorkflows"
         }
       ]
     },
@@ -101,6 +154,11 @@
           "type": "number",
           "default": 5,
           "description": "Maximum patterns to inject"
+        },
+        "mur.commander.path": {
+          "type": "string",
+          "default": "murc",
+          "description": "Path to murc (Commander) CLI binary"
         }
       }
     },
